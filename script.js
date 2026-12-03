@@ -1161,5 +1161,11 @@ updateCareerUI(false);
 renderPlanModal();
 populateCaseSelect();
 startGame();
-initPlatformSDK();
-// === КОНЕЦ ФАЙЛА SCRIPT.JS ===
+function initPlatformSDK() {
+  if (typeof vkBridge !== 'undefined') {
+    vkBridge.send('VKWebAppInit').catch(() => {});
+  }
+  if (typeof VK !== 'undefined' && VK.init) {
+    VK.init(function() {}, function() {}, '5.131');
+  }
+}
