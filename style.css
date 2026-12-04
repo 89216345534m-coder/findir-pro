@@ -372,3 +372,93 @@ button:focus-visible, select:focus-visible { outline: 3px solid #f59e0b; outline
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Career progression: visually communicate locked modes */
+.mode-tab:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+  box-shadow: none;
+}
+.mode-tab:disabled:hover {
+  color: inherit;
+  background: transparent;
+}
+
+/* Career qualification exams */
+.career-exam-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 14px 0 18px;
+  padding: 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  background: #eff6ff;
+}
+.career-exam-panel p {
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.exam-question-card {
+  margin: 12px 0;
+  padding: 18px;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #2563eb;
+  border-radius: 12px;
+  background: #f8fafc;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.exam-question-card p { margin: 0; }
+.exam-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.exam-option-btn {
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #1e293b;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.exam-option-btn:hover:not(:disabled) {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+.exam-option-btn:disabled { cursor: default; opacity: .9; }
+.exam-option-btn.correct { border-color: #16a34a; background: #dcfce7; color: #166534; }
+.exam-option-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+#exam-result-view { text-align: center; padding: 18px 0; }
+#exam-result-view p { line-height: 1.5; }
+@media (max-width: 640px) {
+  .career-exam-panel { align-items: stretch; flex-direction: column; }
+  .career-exam-panel .btn { width: 100%; }
+  .exam-options { grid-template-columns: 1fr; }
+}
+
+
+/* Спринт 2: контрольные итоги и аудиторская логика ОСВ */
+.osv-audit-summary {
+  display: flex; flex-direction: column; gap: 9px; margin: 12px 0; padding: 13px 15px;
+  border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #0f172a;
+}
+.osv-audit-summary-title { font-weight: 800; font-size: .95rem; }
+.osv-audit-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.osv-check { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 8px; font-size: .78rem; }
+.osv-check strong { font-size: .82rem; }
+.osv-check.is-ok { background: #dcfce7; color: #166534; }
+.osv-check.is-bad { background: #fee2e2; color: #991b1b; }
+.osv-audit-prompt { padding-top: 8px; border-top: 1px solid #cbd5e1; font-weight: 700; line-height: 1.45; }
+@media (max-width: 620px) { .osv-audit-checks { grid-template-columns: 1fr; } }

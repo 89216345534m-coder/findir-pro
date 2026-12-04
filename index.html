@@ -68,10 +68,10 @@
       <section class="daily-mission" aria-label="Ежедневная цель">
         <div class="daily-mission-main">
           <div class="daily-mission-kicker">📅 ЗАДАНИЕ ДНЯ</div>
-          <h2 class="daily-mission-title" id="daily-mission-title">Проведите 5 операций без ошибок</h2>
+          <h2 class="daily-mission-title" id="daily-mission-title">Проведите 5 операций подряд без ошибок</h2>
           <p class="daily-mission-copy" id="daily-mission-copy">Короткая тренировка — и компания получит дополнительную прибыль.</p>
           <div class="daily-progress-track"><div class="daily-progress-fill" id="daily-progress-fill"></div></div>
-          <div class="daily-mission-meta"><strong id="daily-progress-label">0 из 5 верных ответов</strong><span id="daily-streak-label">🔥 Серия: 0 дней</span></div>
+          <div class="daily-mission-meta"><strong id="daily-progress-label">0 из 5 подряд без ошибок</strong><span id="daily-streak-label">🔥 Серия: 0 дней</span></div>
         </div>
         <button id="daily-start-btn" class="btn btn-daily" type="button">Начать тренировку дня</button>
       </section>
@@ -81,7 +81,7 @@
         <div id="single-controls" class="control-group">
           <label for="topic-select">Раздел учёта:</label>
           <select id="topic-select">
-            <option value="all">🎓 По текущей должности / Экзамен</option>
+            <option value="all">🎓 Доступные операции по карьере</option>
             <option value="money">💳 Денежные средства, банк и касса</option>
             <option value="salary">👥 Зарплата, НДФЛ, взносы и ЕНС</option>
             <option value="assets">📦 Материалы, склад, ОС и производство</option>
@@ -222,9 +222,15 @@
         <div class="osv-header-bar">
           <div>
             <h2 class="osv-title">🔍 Аудит оборотно-сальдовой ведомости (ОСВ)</h2>
-            <p class="osv-subtitle">Найдите счёт с грубой бухгалтерской ошибкой и кликните по строке (+35 XP и +3 500 ₽ к окладу)</p>
+            <p class="osv-subtitle">Проверьте контрольные итоги ОСВ и выберите счёт с нетипичным остатком или отклонением, которое требует документальной проверки.</p>
           </div>
           <span class="osv-period-badge">Отчётный период: Май 2026</span>
+        </div>
+
+        <div id="osv-audit-summary" class="osv-audit-summary" aria-live="polite">
+          <div class="osv-audit-summary-title">Контрольные итоги ведомости</div>
+          <div id="osv-audit-checks" class="osv-audit-checks"></div>
+          <div id="osv-audit-prompt" class="osv-audit-prompt"></div>
         </div>
 
         <div class="osv-table-wrap">
@@ -292,10 +298,42 @@
         <span>Пройдено проверок ФНС: <strong id="modal-fns-wins">0</strong></span>
         <span>Аудитов ОСВ: <strong id="modal-osv-wins">0</strong></span>
       </div>
+      <section class="career-exam-panel" aria-label="Квалификационный экзамен">
+        <div>
+          <strong>🎓 Повышение через экзамен</strong>
+          <p id="career-exam-status">Наберите необходимый опыт и подтвердите навыки на экзамене.</p>
+        </div>
+        <button id="start-career-exam-btn" class="btn btn-primary" type="button" disabled>Сначала наберите XP</button>
+      </section>
       <h3 class="modal-subhead">🎖 Профессиональные достижения</h3>
       <div id="achievements-grid" class="achievements-grid"></div>
       <h3 class="modal-subhead">📈 14 ступеней от стажёра до CFO</h3>
       <div id="ranks-list" class="ranks-list"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: КВАЛИФИКАЦИОННЫЙ ЭКЗАМЕН -->
+  <div id="exam-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h2 id="exam-title">Квалификационный экзамен</h2>
+      </div>
+      <section id="exam-question-view">
+        <p id="exam-progress" class="win-subtitle">Вопрос 1 из 5</p>
+        <div class="exam-question-card"><p id="exam-question"></p></div>
+        <div id="exam-options" class="exam-options"></div>
+        <div id="exam-feedback" class="feedback-box hidden"><p id="exam-feedback-text"></p></div>
+        <div class="modal-actions">
+          <button id="exam-next-btn" class="btn btn-next" type="button" disabled>Следующий вопрос</button>
+        </div>
+      </section>
+      <section id="exam-result-view" class="hidden">
+        <div class="win-emoji">🎓</div>
+        <h3 id="exam-result-title">Результат экзамена</h3>
+        <p>Правильных ответов: <strong id="exam-result-score">0 из 5</strong></p>
+        <p id="exam-result-desc"></p>
+        <div class="modal-actions"><button id="exam-close-btn" class="btn btn-next" type="button">Продолжить</button></div>
+      </section>
     </div>
   </div>
 
