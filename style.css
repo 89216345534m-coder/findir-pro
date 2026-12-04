@@ -19,7 +19,7 @@ body {
 
 .app {
   width: 100%;
-  max-width: 880px;
+  max-width: 1000px;
   display: flex;
   flex-direction: column;
   gap: 16px;
