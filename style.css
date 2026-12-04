@@ -462,3 +462,15 @@ button:focus-visible, select:focus-visible { outline: 3px solid #f59e0b; outline
 .osv-check.is-bad { background: #fee2e2; color: #991b1b; }
 .osv-audit-prompt { padding-top: 8px; border-top: 1px solid #cbd5e1; font-weight: 700; line-height: 1.45; }
 @media (max-width: 620px) { .osv-audit-checks { grid-template-columns: 1fr; } }
+/* Компактная высота для десктопного окна ВКонтакте */
+@media (min-width: 768px) {
+  body { padding: 10px; }
+  .app { gap: 10px; }
+  .header { padding: 14px 18px; gap: 10px; }
+  .card-main { padding: 16px 18px; gap: 12px; }
+  .daily-mission { padding: 10px 14px; }
+  .operation-box { padding: 12px 14px; }
+  .entry-slot { min-height: 66px; padding: 10px 14px; }
+  .accounts-pool { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .account-btn { padding: 8px 10px; }
+}
