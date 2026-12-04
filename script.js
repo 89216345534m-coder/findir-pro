@@ -1027,13 +1027,13 @@ function handleNext() {
   document.getElementById('win-modal').classList.remove('hidden');
 }
 // === ЧАСТЬ В-4: ПРОВЕРКА ФНС И ЧП ДНЯ (СЕРИЯ ИЗ 4 СИТУАЦИЙ) ===
-let fnsTimeLeft = 35, fnsFound = 0, fnsTimerInterval = null, fnsZones = [], fnsHintUsed = false;
+let fnsTimeLeft = 60, fnsFound = 0, fnsTimerInterval = null, fnsZones = [], fnsHintUsed = false;
 
 function startFnsGame() {
-  fnsTimeLeft = 35; fnsFound = 0; fnsHintUsed = false;
+  fnsTimeLeft = 60; fnsFound = 0; fnsHintUsed = false;
   clearInterval(fnsTimerInterval);
   document.getElementById('fns-found').textContent = '0';
-  document.getElementById('fns-timer').textContent = '35';
+  document.getElementById('fns-timer').textContent = '60';
   document.getElementById('fns-feedback').textContent = '';
   document.getElementById('fns-auditor-btn').disabled = false;
   document.getElementById('fns-board').classList.remove('hidden');
