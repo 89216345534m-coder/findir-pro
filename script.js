@@ -1227,6 +1227,9 @@ const isVkEnv = window.location.search.includes('vk_app_id') || window.location.
 
 function initPlatformSDK() {
   if (typeof vkBridge !== 'undefined') vkBridge.send('VKWebAppInit').catch(() => {});
+  if (typeof vkBridge !== 'undefined') {
+    vkBridge.send('VKWebAppResizeWindow', { width: 1000, height: 860 }).catch(() => {});
+  }
   if (window.parent && window.parent !== window) {
     window.parent.postMessage({ handler: 'VKWebAppInit', params: {} }, '*');
   }
